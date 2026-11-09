@@ -3,6 +3,7 @@ config-version = 2
 start-at-login = true
 default-root-container-layout = "tiles"
 persistent-workspaces = ["A", "S", "D", "Z", "X", "C"]
+after-startup-command = ["exec-and-forget borders active_color=0xffdd7878 inactive_color=0xffccd0da width=5.0"]
 
 [gaps]
 inner.horizontal = 8

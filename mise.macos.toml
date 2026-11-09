@@ -1,4 +1,5 @@
 [bootstrap.packages]
+"brew:FelixKratz/formulae/borders" = { version = "latest", os = "macos" }
 "brew:awk" = { version = "latest", os = "macos" }
 "brew:cmake" = { version = "latest", os = "macos" }
 "brew:ffmpeg" = { version = "latest", os = "macos" }
