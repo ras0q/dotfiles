@@ -13,6 +13,7 @@ return {
   config = function()
     enable_server("denols", "deno")
     enable_server("gopls")
+    enable_server("intelephense")
     enable_server("lua_ls", "lua-language-server")
     enable_server("metals", "cs")
     enable_server("rust_analyzer", "rust-analyzer")

@@ -3,6 +3,20 @@ local opts = { noremap = true, silent = true }
 -- normal mode
 vim.keymap.set("n", "gh", "^", opts)
 vim.keymap.set("n", "gl", "$", opts)
+for _, key in ipairs({ "gf", "gF" }) do
+  vim.keymap.set("n", key, function()
+    local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+    local command = key
+    for start, label, destination in vim.api.nvim_get_current_line():gmatch("()(%b[])(%b())") do
+      if col >= start - 1 and col < start + #label + #destination - 1 then
+        vim.api.nvim_win_set_cursor(0, { row, start + #label })
+        command = "gF"
+        break
+      end
+    end
+    vim.api.nvim_feedkeys(vim.v.count1 .. command, "n", false)
+  end, { desc = "Open file or Markdown link (" .. key .. ")" })
+end
 vim.keymap.set("n", "<Leader>o", ':!open "%:p"<CR>', opts)
 vim.keymap.set("n", "<Plug>(esc)<ESC>", "i<ESC>", opts) -- back to terminal mode
 vim.keymap.set("n", "<Leader>yp", function() vim.fn.setreg("+", vim.fn.expand("%:p")) end, { desc = "Copy file path" })
