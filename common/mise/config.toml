@@ -46,7 +46,7 @@ go = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
 node = "lts"
 "npm:corepack" = "latest"
-python = "3.15"
+python = "3.14"
 rust = "latest"
 zig = "0.17.0"
 
