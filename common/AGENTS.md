@@ -12,13 +12,13 @@
 ## Rules
 
 - Keep docs and responses task-sized and scannable. Omit repetition, tangents, and boilerplate; retain essential context and caveats.
-- Avoid trivial wrappers; abstract only for domain clarity, meaningful complexity, or duplicated knowledge.
+- Avoid trivial wrappers; abstract only for domain clarity, meaningful complexity, or duplicated knowledge. Be especially cautious with `void` wrappers that merely delegate calls without clarifying intent or side effects.
 - Avoid over-testing and unnecessary duplication. Use existing project tests as a reference and choose the smallest scope that provides meaningful confidence.
 - Keep comments minimal; explain only non-obvious Why not.
 - Allow pre-production breaking changes; verify release status and avoid compatibility layers for unreleased behavior. Report 💥, impact, and migration.
 - Delegate formatting and static rules to project formatters and linters.
-- Use `rtk <commands...>` to save tokens.
+- Use `rtk <commands...>` to save tokens. Avoid using the rtk proxy and rtk bypass commands unnecessarily.
 - Use `./tmp` for temporary files generated for local testing or notes.
-- Record user-provided coding conventions and other work instructions in `./tmp/AGENTS.md`
+- Use `./tmp/AGENTS.md` for additional instructions.
 - Batch independent necessary commands into a single tool call to reduce round trips.
 - After implementation, propose a commit message in English: title, blank line, body.
