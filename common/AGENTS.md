@@ -18,6 +18,7 @@
 - Allow pre-production breaking changes; verify release status and avoid compatibility layers for unreleased behavior. Report 💥, impact, and migration.
 - Delegate formatting and static rules to project formatters and linters.
 - Use `rtk <commands...>` to save tokens. Avoid using the rtk proxy and rtk bypass commands unnecessarily.
+- Use `git wt` (`git-wt`) for worktree management.
 - Use `./tmp` for temporary files generated for local testing or notes.
 - Use `./tmp/AGENTS.md` for additional instructions.
 - Batch independent necessary commands into a single tool call to reduce round trips.
