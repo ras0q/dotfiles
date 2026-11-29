@@ -17,6 +17,22 @@ for _, key in ipairs({ "gf", "gF" }) do
     vim.api.nvim_feedkeys(vim.v.count1 .. command, "n", false)
   end, { desc = "Open file or Markdown link (" .. key .. ")" })
 end
+vim.keymap.set("n", "<Leader>j", function()
+  local path = vim.trim(vim.fn.system({ "journal", "--prepare" }))
+  if vim.v.shell_error ~= 0 or path == "" then
+    error(path ~= "" and path or "journal --prepare failed")
+  end
+  vim.cmd("botright split " .. vim.fn.fnameescape(path))
+  vim.cmd("silent! edit!")
+  vim.cmd("resize " .. math.max(8, math.floor(vim.o.lines * 0.3)))
+  vim.cmd("normal! G")
+  vim.bo.bufhidden = "wipe"
+  vim.api.nvim_create_autocmd("BufUnload", {
+    buffer = 0,
+    once = true,
+    callback = function() vim.fn.system({ "journal", "--strip-only", path }) end,
+  })
+end, { desc = "Journal" })
 vim.keymap.set("n", "<Leader>o", ':!open "%:p"<CR>', opts)
 vim.keymap.set("n", "<Plug>(esc)<ESC>", "i<ESC>", opts) -- back to terminal mode
 vim.keymap.set("n", "<Leader>yp", function() vim.fn.setreg("+", vim.fn.expand("%:p")) end, { desc = "Copy file path" })

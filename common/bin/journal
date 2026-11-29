@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+strip_trailing_empty_heading() {
+	local f=$1 tmp
+	tmp="$(mktemp)"
+	awk '
+		/^## [0-9][0-9]:[0-9][0-9]$/ { last = NR }
+		{ lines[NR] = $0 }
+		END {
+			if (last == 0) {
+				for (i = 1; i <= NR; i++) print lines[i]
+				exit
+			}
+			empty = 1
+			for (i = last + 1; i <= NR; i++) {
+				if (lines[i] ~ /[^ \t]/) empty = 0
+			}
+			end = empty ? last - 1 : NR
+			while (end > 0 && lines[end] ~ /^[ \t]*$/) end--
+			for (i = 1; i <= end; i++) print lines[i]
+		}
+	' "$f" >"$tmp"
+	mv "$tmp" "$f"
+}
+
+prepare_today() {
+	local vault day
+	vault="${OBSIDIAN_VAULT_PATH:?}"
+	day="$(date +%Y-%m-%d)"
+	file="$vault/Daily/${day:0:4}/$day.md"
+	mkdir -p "$(dirname "$file")"
+	[[ -f $file ]] || : >"$file"
+	if [[ -s $file ]]; then
+		printf '\n## %s\n\n\n' "$(date +%H:%M)" >>"$file"
+	else
+		printf '## %s\n\n\n' "$(date +%H:%M)" >"$file"
+	fi
+}
+
+file=""
+
+case "${1:-}" in
+--strip-only) strip_trailing_empty_heading "${2:?}"; exit 0 ;;
+--prepare) prepare_today; printf '%s\n' "$file"; exit 0 ;;
+"") prepare_today ;;
+*) exit 2 ;;
+esac
+
+eval "${VISUAL:-${EDITOR:-nvim}} +\\\$ \"\$file\""
+strip_trailing_empty_heading "$file"
