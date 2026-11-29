@@ -11,6 +11,12 @@ return {
     },
     code = {
       width = "block",
+      border = "thin",
+    },
+    html = {
+      comment = {
+        conceal = false,
+      },
     },
     anti_conceal = {
       enabled = false,
