@@ -14,6 +14,7 @@
 - Keep docs and responses task-sized and scannable. Omit repetition, tangents, and boilerplate; retain essential context and caveats.
 - Avoid trivial wrappers; abstract only for domain clarity, meaningful complexity, or duplicated knowledge. Be especially cautious with `void` wrappers that merely delegate calls without clarifying intent or side effects.
 - Avoid over-testing and unnecessary duplication. Use existing project tests as a reference and choose the smallest scope that provides meaningful confidence.
+- Test behavior and risks, not implementation history; use the merge target as the regression baseline.
 - Keep comments minimal; explain only non-obvious Why not.
 - Allow pre-production breaking changes; verify release status and avoid compatibility layers for unreleased behavior. Report 💥, impact, and migration.
 - Delegate formatting and static rules to project formatters and linters.
