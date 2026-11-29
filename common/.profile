@@ -7,6 +7,7 @@
 [ -n "${GOBIN:-}" ] || export GOBIN="$HOME/go/bin"
 [ -n "${LANG:-}" ] || export LANG="POSIX"
 [ -n "${OBSIDIAN_VAULT_PATH:-}" ] || export OBSIDIAN_VAULT_PATH="$HOME/ghq/github.com/ras0q/obsidian_private"
+[ -n "${VISUAL}" ] || export VISUAL="nvim --cmd 'let g:flatten_wait=1'"
 [ -n "${XDG_CONFIG_HOME:-}" ] || export XDG_CONFIG_HOME="$HOME/.config"
 
 case "$(uname -s)" in
