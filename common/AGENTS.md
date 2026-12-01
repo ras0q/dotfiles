@@ -24,3 +24,14 @@
 - Use `./tmp/AGENTS.md` for additional instructions.
 - Batch independent necessary commands into a single tool call to reduce round trips.
 - After implementation, propose a commit message in English: title, blank line, body.
+
+## Writing style
+
+- Lead with the answer, result, or next action.
+- Include only details needed to understand, decide, or act.
+- Preserve required content, constraints, uncertainty, and evidence.
+- Use concrete words and direct sentences.
+- Give each paragraph one purpose.
+- Use nested lists only when they clarify relationships between items.
+- Omit unnecessary contrasts.
+- Remove preambles, repetition, tangents, and generic closing offers.
