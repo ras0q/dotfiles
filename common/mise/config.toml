@@ -17,38 +17,37 @@ end
 '''
 
 [tools]
-"aqua:BurntSushi/ripgrep" = "latest"
-"aqua:LuaLS/lua-language-server" = "latest"
-"aqua:Wilfred/difftastic" = "latest"
+"aqua:BurntSushi/ripgrep" = { version = "latest", lazy = true, lazy_bins = ["rg"] }
+"aqua:LuaLS/lua-language-server" = { version = "latest", lazy = true, lazy_bins = ["lua-language-server"] }
+"aqua:Wilfred/difftastic" = { version = "latest", lazy = true, lazy_bins = ["difft"] }
 "aqua:ajeetdsouza/zoxide" = "latest"
-"aqua:astral-sh/uv" = "latest"
-"aqua:cargo-bins/cargo-binstall" = "latest"
-"aqua:cli/cli" = "latest"
+"aqua:astral-sh/uv" = { version = "latest", lazy = true, lazy_bins = ["uv", "uvx"] }
+"aqua:cargo-bins/cargo-binstall" = { version = "latest", lazy = true, lazy_bins = ["cargo-binstall"] }
+"aqua:cli/cli" = { version = "latest", lazy = true, lazy_bins = ["gh"] }
 "aqua:dandavison/delta" = "latest"
-"aqua:evilmartians/lefthook" = "latest"
-"aqua:jesseduffield/lazygit" = "latest"
-"aqua:jqlang/jq" = "latest"
+"aqua:evilmartians/lefthook" = { version = "latest", lazy = true, lazy_bins = ["lefthook"] }
+"aqua:jesseduffield/lazygit" = { version = "latest", lazy = true, lazy_bins = ["lazygit"] }
+"aqua:jqlang/jq" = { version = "latest", lazy = true, lazy_bins = ["jq"] }
 "aqua:junegunn/fzf" = "latest"
-"aqua:rtk-ai/rtk" = "1.1.0"
-"aqua:sharkdp/fd" = "latest"
-"aqua:sigstore/cosign" = "latest"
+"aqua:sharkdp/fd" = { version = "latest", lazy = true, lazy_bins = ["fd"] }
+"aqua:sigstore/cosign" = { version = "latest", lazy = true, lazy_bins = ["cosign"] }
 "aqua:starship/starship" = "latest"
-"aqua:suzuki-shunsuke/pinact" = "latest"
-"aqua:tombi-toml/tombi" = "latest"
-"aqua:tree-sitter/tree-sitter" = "latest"
-"aqua:x-motemen/ghq" = "latest"
-bun = "1.4.4"
-"cargo:eza" = "latest"
-deno = "latest"
+"aqua:suzuki-shunsuke/pinact" = { version = "latest", lazy = true, lazy_bins = ["pinact"] }
+"aqua:tombi-toml/tombi" = { version = "latest", lazy = true, lazy_bins = ["tombi"] }
+"aqua:tree-sitter/tree-sitter" = { version = "latest", lazy = true, lazy_bins = ["tree-sitter"] }
+"aqua:x-motemen/ghq" = { version = "latest", lazy = true, lazy_bins = ["ghq"] }
+bun = { version = "1.4.4", lazy = true }
+"cargo:eza" = { version = "latest", lazy = true, lazy_bins = ["eza"], depends = ["aqua:cargo-bins/cargo-binstall"] }
+deno = { version = "latest", lazy = true }
+"github:docker/sbx-releases" = { version = "latest", lazy = true, lazy_bins = ["sbx", "llmman"] }
 "github:k1LoW/git-wt" = "latest"
 "github:neovim/neovim" = "nightly"
-go = "latest"
-"go:golang.org/x/tools/gopls" = "latest"
-node = "lts"
-"npm:corepack" = "latest"
-python = "3.14"
-rust = "latest"
-zig = "0.17.0"
+go = { version = "latest", lazy = true }
+"go:golang.org/x/tools/gopls" = { version = "latest", lazy = true, lazy_bins = ["gopls"] }
+node = { version = "lts", lazy = true }
+"npm:corepack" = { version = "latest", lazy = true, lazy_bins = ["corepack", "pnpm", "pnpx", "yarn", "yarnpkg"] }
+python = { version = "3.14", lazy = true }
+rust = { version = "latest", lazy = true }
 
 [settings]
 exec_auto_install = false
