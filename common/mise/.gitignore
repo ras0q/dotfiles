@@ -1,2 +1,4 @@
 config.local.toml
+/conf.d/work.toml
+/conf.d/work-sync.toml
 config.local.lock
