@@ -10,16 +10,12 @@
 "brew-cask:1password" = { version = "latest", os = "macos" }
 "brew-cask:nikitabobko/tap/aerospace" = { version = "latest", os = "macos" }
 "brew-cask:discord" = { version = "latest", os = "macos" }
-"brew-cask:dominion525/tap/cmd-eikana" = { version = "latest", os = "macos" }
-"brew-cask:font-source-code-pro" = { version = "latest", os = "macos" }
 "brew-cask:google-chrome" = { version = "latest", os = "macos" }
 "brew-cask:keycastr" = { version = "latest", os = "macos" }
-"brew-cask:macskk" = { version = "latest", os = "macos" }
 "brew-cask:meetingbar" = { version = "latest", os = "macos" }
 "brew-cask:obsidian" = { version = "latest", os = "macos" }
 "brew-cask:slack" = { version = "latest", os = "macos" }
 "brew-cask:wezterm@nightly" = { version = "latest", os = "macos" }
-"brew-cask:xcodes-app" = { version = "latest", os = "macos" }
 
 [bootstrap.macos.dock]
 autohide = true
@@ -33,7 +29,10 @@ fn_state = true
 
 [bootstrap.macos.login_items]
 apps = [
+  "/Applications/Google Chrome.app",
+  "/Applications/WezTerm.app",
   "/Applications/1Password.app",
+  "/Applications/AeroSpace.app",
   "/Applications/MeetingBar.app",
   "/Applications/KeyCastr.app",
   "/Applications/⌘英かな.app/",
