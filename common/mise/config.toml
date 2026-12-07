@@ -18,36 +18,20 @@ end
 
 [tools]
 "aqua:BurntSushi/ripgrep" = { version = "latest", lazy = true, lazy_bins = ["rg"] }
-"aqua:LuaLS/lua-language-server" = { version = "latest", lazy = true, lazy_bins = ["lua-language-server"] }
 "aqua:Wilfred/difftastic" = { version = "latest", lazy = true, lazy_bins = ["difft"] }
-"aqua:ajeetdsouza/zoxide" = "latest"
-"aqua:astral-sh/uv" = { version = "latest", lazy = true, lazy_bins = ["uv", "uvx"] }
 "aqua:cargo-bins/cargo-binstall" = { version = "latest", lazy = true, lazy_bins = ["cargo-binstall"] }
 "aqua:cli/cli" = { version = "latest", lazy = true, lazy_bins = ["gh"] }
 "aqua:dandavison/delta" = "latest"
-"aqua:evilmartians/lefthook" = { version = "latest", lazy = true, lazy_bins = ["lefthook"] }
 "aqua:jesseduffield/lazygit" = { version = "latest", lazy = true, lazy_bins = ["lazygit"] }
-"aqua:jqlang/jq" = { version = "latest", lazy = true, lazy_bins = ["jq"] }
 "aqua:junegunn/fzf" = "latest"
 "aqua:sharkdp/fd" = { version = "latest", lazy = true, lazy_bins = ["fd"] }
-"aqua:sigstore/cosign" = { version = "latest", lazy = true, lazy_bins = ["cosign"] }
 "aqua:starship/starship" = "latest"
-"aqua:suzuki-shunsuke/pinact" = { version = "latest", lazy = true, lazy_bins = ["pinact"] }
-"aqua:tombi-toml/tombi" = { version = "latest", lazy = true, lazy_bins = ["tombi"] }
 "aqua:tree-sitter/tree-sitter" = { version = "latest", lazy = true, lazy_bins = ["tree-sitter"] }
 "aqua:x-motemen/ghq" = { version = "latest", lazy = true, lazy_bins = ["ghq"] }
-bun = { version = "1.4.4", lazy = true }
 "cargo:eza" = { version = "latest", lazy = true, lazy_bins = ["eza"], depends = ["aqua:cargo-bins/cargo-binstall"] }
-deno = { version = "latest", lazy = true }
-"github:docker/sbx-releases" = { version = "latest", lazy = true, lazy_bins = ["sbx", "llmman"] }
 "github:k1LoW/git-wt" = "latest"
 "github:neovim/neovim" = "nightly"
-go = { version = "latest", lazy = true }
-"go:golang.org/x/tools/gopls" = { version = "latest", lazy = true, lazy_bins = ["gopls"] }
-node = { version = "lts", lazy = true }
-"npm:corepack" = { version = "latest", lazy = true, lazy_bins = ["corepack", "pnpm", "pnpx", "yarn", "yarnpkg"] }
-python = { version = "3.14", lazy = true }
-rust = { version = "latest", lazy = true }
+node = "lts"
 
 [settings]
 exec_auto_install = false
